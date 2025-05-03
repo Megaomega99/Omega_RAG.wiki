@@ -46,4 +46,23 @@ La arquitectura implementada se basa en un modelo distribuido con capacidades de
 
 ## Diagrama de Arquitectura
 
-[Diagrama de arquitectura de la aplicación]
+┌─────────────────┐     ┌──────────────┐     ┌─────────────────┐
+│  Load Balancer  │────▶│  Web Server  │────▶│  Cloud Storage  │
+└─────────────────┘     │  (1-3 nodos) │     └─────────────────┘
+                        └──────┬───────┘              ▲
+        │                     │
+        ▼                    │
+┌──────────────┐             │
+│   Pub/Sub    │             │
+└──────┬───────┘             │
+       │                     │
+       ▼                     │
+┌──────────────┐             │
+│   Workers    │─────────────┘
+│  (1-3 nodos) │
+└──────┬───────┘
+       │
+       ▼
+┌──────────────┐
+│  Cloud SQL   │
+└──────────────┘
